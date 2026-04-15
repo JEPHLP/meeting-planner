@@ -7,117 +7,109 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #ffffff; --bg2: #f5f5f4; --bg3: #eeece8;
-    --text: #1a1a1a; --text2: #6b6b6b; --text3: #aaa;
-    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
-    --green: #1D9E75; --green-bg: #E1F5EE; --green-dark: #085041; --green-border: #5DCAA5;
-    --blue-bg: #E6F1FB; --blue-text: #0C447C;
-    --radius: 8px; --radius-lg: 12px;
+    --bg:#fff; --bg2:#f5f5f4; --bg3:#eeece8;
+    --text:#1a1a1a; --text2:#6b6b6b; --text3:#aaa;
+    --border:rgba(0,0,0,0.12); --border2:rgba(0,0,0,0.22);
+    --green:#1D9E75; --gbg:#E1F5EE; --gdark:#085041; --gborder:#5DCAA5;
+    --bluebg:#E6F1FB; --bluetext:#0C447C;
+    --r:8px; --rl:12px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1c1c; --bg2: #272727; --bg3: #313131;
-      --text: #e8e8e8; --text2: #a0a0a0; --text3: #666;
-      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
-      --green-bg: #0a2e22; --green-dark: #9FE1CB; --green-border: #0F6E56;
-      --blue-bg: #0c1e30; --blue-text: #85B7EB;
-    }
-  }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
-  .page { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
-  .header { text-align: center; margin-bottom: 24px; }
-  .header h1 { font-size: 20px; font-weight: 600; color: var(--text); }
-  .header p { font-size: 13px; color: var(--text2); margin-top: 4px; }
-  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px; }
-  h2 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
-  h3 { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
-  label { font-size: 13px; color: var(--text2); display: block; margin-bottom: 4px; }
-  input, select { font-size: 14px; padding: 8px 10px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); color: var(--text); width: 100%; transition: border-color .15s; }
-  input:focus, select:focus { outline: none; border-color: var(--green); }
-  .row { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 10px; flex-wrap: wrap; }
-  .row input, .row select { flex: 1; min-width: 60px; width: auto; }
-  .sep { font-size: 13px; color: var(--text3); padding-bottom: 9px; white-space: nowrap; }
-  .btn { font-size: 13px; font-weight: 500; padding: 8px 16px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; white-space: nowrap; transition: all .15s; }
-  .btn:hover { background: var(--bg2); }
-  .btn:active { transform: scale(.98); }
-  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .btn-primary:hover { opacity: .85; background: var(--text); }
-  .btn-sm { padding: 5px 11px; font-size: 12px; }
-  .btn-icon { padding: 5px 8px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border); background: transparent; cursor: pointer; color: var(--text2); line-height: 1; transition: all .1s; }
-  .btn-icon:hover { background: var(--bg2); color: var(--text); }
-  .btn-icon.danger:hover { color: #E24B4A; border-color: #E24B4A; }
-  .btn-danger { border-color: #E24B4A; color: #E24B4A; }
-  .btn-danger:hover { background: #FCEBEB; }
-  .tag { display: inline-flex; align-items: center; gap: 5px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: 20px; padding: 3px 10px; font-size: 13px; color: var(--text); }
-  .tag button { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 13px; padding: 0; line-height: 1; }
-  .tag button:hover { color: var(--text); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .empty { color: var(--text3); font-size: 13px; padding: 8px 0; }
-  .tabs { display: flex; border-bottom: 0.5px solid var(--border); margin-bottom: 16px; }
-  .tab { font-size: 13px; padding: 8px 14px; cursor: pointer; color: var(--text2); border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: color .1s; }
-  .tab.on { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
-  .notice { font-size: 13px; color: var(--text2); padding: 8px 12px; background: var(--bg2); border-radius: var(--radius); margin-bottom: 14px; border: 0.5px solid var(--border); }
-  .slot-row { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 0.5px solid var(--border); border-radius: var(--radius); margin-bottom: 6px; background: var(--bg); }
-  .slot-row:hover { border-color: var(--border2); }
-  .slot-label { flex: 1; font-size: 14px; color: var(--text); }
-  .slot-actions { display: flex; gap: 4px; }
-  .slot-pick { border: 0.5px solid var(--border); border-radius: var(--radius); padding: 11px 14px; margin-bottom: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all .1s; }
-  .slot-pick:hover { border-color: var(--border2); background: var(--bg2); }
-  .slot-pick.on { border-color: var(--green); background: var(--green-bg); }
-  .slot-pick.on .sp-label { color: var(--green-dark); font-weight: 500; }
-  .sp-check { width: 18px; height: 18px; border-radius: 4px; border: 0.5px solid var(--border2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all .1s; }
-  .slot-pick.on .sp-check { background: var(--green); border-color: var(--green); color: white; }
-  .sp-label { font-size: 14px; color: var(--text); }
-  .res-card { border: 0.5px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; }
-  .res-card.best { border-color: var(--green-border); background: var(--green-bg); }
-  .res-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .res-card.best .res-title { color: var(--green-dark); }
-  .best-badge { font-size: 11px; font-weight: 600; background: var(--green-bg); color: var(--green-dark); padding: 2px 8px; border-radius: 20px; border: 0.5px solid var(--green-border); }
-  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
-  .bar-fill { height: 6px; border-radius: 4px; background: var(--green); transition: width .5s ease; }
-  .bar-fill.top { background: var(--green-dark); }
-  .cnt { font-size: 13px; font-weight: 600; min-width: 40px; text-align: right; color: var(--text); }
-  .avatars { display: flex; flex-wrap: wrap; gap: 4px; }
-  .av { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: var(--blue-bg); color: var(--blue-text); border: 0.5px solid var(--border); cursor: default; }
-  .link-box { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 12px; font-size: 13px; color: var(--text2); word-break: break-all; margin: 10px 0; line-height: 1.7; }
-  .link-box a { color: var(--green); text-decoration: none; }
-  .link-box a:hover { text-decoration: underline; }
-  .row-btns { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
-  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--green); border-radius: 50%; animation: spin .7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading { display: flex; align-items: center; gap: 10px; justify-content: center; padding: 2rem; color: var(--text2); font-size: 14px; }
-  .config-box { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-  .config-box code { font-family: monospace; font-size: 12px; background: var(--bg3); padding: 2px 5px; border-radius: 4px; }
-  .step { display: flex; gap: 10px; margin-bottom: 12px; }
-  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-  .step-body { flex: 1; font-size: 13px; color: var(--text2); line-height: 1.6; }
-  .step-body strong { color: var(--text); }
-  .alert { padding: 10px 14px; border-radius: var(--radius); font-size: 13px; margin-bottom: 12px; }
-  .alert-error { background: #FCEBEB; color: #791F1F; border: 0.5px solid #F09595; }
-  .alert-success { background: var(--green-bg); color: var(--green-dark); border: 0.5px solid var(--green-border); }
-  #live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  @media(prefers-color-scheme:dark){:root{
+    --bg:#1c1c1c; --bg2:#272727; --bg3:#313131;
+    --text:#e8e8e8; --text2:#a0a0a0; --text3:#555;
+    --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2);
+    --gbg:#0a2e22; --gdark:#9FE1CB; --gborder:#0F6E56;
+    --bluebg:#0c1e30; --bluetext:#85B7EB;
+  }}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh}
+  .page{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+  .hdr{text-align:center;margin-bottom:28px}
+  .hdr h1{font-size:22px;font-weight:700}
+  .hdr p{font-size:13px;color:var(--text2);margin-top:4px}
+  .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:12px}
+  h2{font-size:15px;font-weight:600;margin-bottom:14px}
+  h3{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  input,select{font-size:14px;padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--r);background:var(--bg);color:var(--text);width:100%;transition:border-color .15s}
+  input:focus,select:focus{outline:none;border-color:var(--green)}
+  .row{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px;flex-wrap:wrap}
+  .row input,.row select{flex:1;min-width:60px;width:auto}
+  .sep{font-size:13px;color:var(--text3);padding-bottom:9px;white-space:nowrap}
+  .btn{font-size:13px;font-weight:500;padding:8px 16px;border:0.5px solid var(--border2);border-radius:var(--r);background:transparent;color:var(--text);cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-block}
+  .btn:hover{background:var(--bg2)}
+  .btn:active{transform:scale(.98)}
+  .btnp{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btnp:hover{opacity:.85;background:var(--text)}
+  .btng{background:var(--green);color:#fff;border-color:var(--green)}
+  .btng:hover{opacity:.85;background:var(--green)}
+  .btn-sm{padding:5px 11px;font-size:12px}
+  .btn-block{width:100%;text-align:center;padding:12px;font-size:14px}
+  .bico{padding:5px 8px;font-size:13px;border-radius:var(--r);border:0.5px solid var(--border);background:transparent;cursor:pointer;color:var(--text2);line-height:1;transition:all .1s}
+  .bico:hover{background:var(--bg2);color:var(--text)}
+  .bico.del:hover{color:#E24B4A;border-color:#E24B4A}
+  .tag{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border:0.5px solid var(--border);border-radius:20px;padding:3px 10px;font-size:13px}
+  .tag button{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:0;line-height:1}
+  .tag button:hover{color:var(--text)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .empty{color:var(--text3);font-size:13px;padding:8px 0}
+  .tabs{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:16px}
+  .tab{font-size:13px;padding:8px 14px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-0.5px}
+  .tab.on{color:var(--text);border-bottom-color:var(--text);font-weight:600}
+  .notice{font-size:13px;color:var(--text2);padding:8px 12px;background:var(--bg2);border-radius:var(--r);margin-bottom:14px;border:0.5px solid var(--border);line-height:1.6}
+  .noticeg{background:var(--gbg);color:var(--gdark);border-color:var(--gborder)}
+  .slot-row{display:flex;align-items:center;gap:6px;padding:8px 10px;border:0.5px solid var(--border);border-radius:var(--r);margin-bottom:6px;background:var(--bg)}
+  .slot-row:hover{border-color:var(--border2)}
+  .slot-label{flex:1;font-size:14px}
+  .slot-actions{display:flex;gap:4px}
+  .pick{border:0.5px solid var(--border);border-radius:var(--r);padding:11px 14px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .1s;user-select:none}
+  .pick:hover{border-color:var(--border2);background:var(--bg2)}
+  .pick.on{border-color:var(--green);background:var(--gbg)}
+  .pick.on .plabel{color:var(--gdark);font-weight:500}
+  .pcheck{width:18px;height:18px;border-radius:4px;border:0.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;pointer-events:none}
+  .pick.on .pcheck{background:var(--green);border-color:var(--green);color:#fff}
+  .plabel{font-size:14px;pointer-events:none}
+  .rc{border:0.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}
+  .rc.best{border-color:var(--gborder);background:var(--gbg)}
+  .rtitle{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rc.best .rtitle{color:var(--gdark)}
+  .bbadge{font-size:11px;font-weight:600;background:var(--gbg);color:var(--gdark);padding:2px 8px;border-radius:20px;border:0.5px solid var(--gborder)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .bar-track{flex:1;height:6px;background:var(--bg3);border-radius:4px;overflow:hidden}
+  .bar-fill{height:6px;border-radius:4px;background:var(--green);transition:width .5s}
+  .bar-fill.top{background:var(--gdark)}
+  .cnt{font-size:13px;font-weight:600;min-width:40px;text-align:right}
+  .avs{display:flex;flex-wrap:wrap;gap:4px}
+  .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;background:var(--bluebg);color:var(--bluetext);border:0.5px solid var(--border)}
+  .lbox{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--text2);word-break:break-all;margin:8px 0;line-height:1.7}
+  .pinbox{background:var(--text);color:var(--bg);border-radius:var(--rl);padding:20px;text-align:center;margin:16px 0}
+  .pinval{font-size:28px;font-weight:700;letter-spacing:6px;font-family:monospace;margin:6px 0}
+  .pinlbl{font-size:11px;opacity:.55;text-transform:uppercase;letter-spacing:.05em}
+  .rowbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+  .spin{display:inline-block;width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading{display:flex;align-items:center;gap:10px;justify-content:center;padding:2rem;color:var(--text2);font-size:14px}
+  .err{color:#A32D2D;font-size:13px;margin-top:6px;min-height:18px}
+  #ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .div{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--text3);font-size:13px}
+  .div::before,.div::after{content:'';flex:1;height:.5px;background:var(--border)}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .choice{border:0.5px solid var(--border);border-radius:var(--rl);padding:20px 16px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg)}
+  .choice:hover{border-color:var(--green);background:var(--gbg)}
+  .choice-ico{font-size:26px;margin-bottom:8px}
+  .choice-t{font-size:14px;font-weight:600;margin-bottom:4px}
+  .choice-d{font-size:12px;color:var(--text2);line-height:1.4}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="header">
-    <h1>Planificateur de réunion</h1>
-    <p>Organisez et votez pour les créneaux</p>
-  </div>
-  <div id="app"><div class="loading"><div class="spinner"></div> Chargement…</div></div>
+  <div class="hdr"><h1>Planificateur de réunion</h1><p>Organisez et votez pour les créneaux</p></div>
+  <div id="app"><div class="loading"><div class="spin"></div> Chargement…</div></div>
 </div>
 
-<!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-// ─────────────────────────────────────────────────────────────
-// 🔧 CONFIGURATION FIREBASE — remplacez ces valeurs
-//    (copiez depuis Firebase Console > Paramètres du projet > Vos applications)
-// ─────────────────────────────────────────────────────────────
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyB4fBsqnhYxiSqcG_SQkaF0lrXuyaEuvLc",
   authDomain: "lancement-ia.firebaseapp.com",
@@ -126,395 +118,381 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "393573829438",
   appId: "1:393573829438:web:5d0bb9bbeb51a58b1dfa6f"
 };
-// ─────────────────────────────────────────────────────────────
 
-const CONFIGURED = FIREBASE_CONFIG.apiKey !== "VOTRE_API_KEY";
+const fb  = initializeApp(FIREBASE_CONFIG);
+const db  = getFirestore(fb);
 
-let app_, db_;
-if (CONFIGURED) {
-  app_ = initializeApp(FIREBASE_CONFIG);
-  db_ = getFirestore(app_);
-}
+const uid  = () => Math.random().toString(36).substr(2,9).toUpperCase();
+const ini  = n  => n.split(' ').map(w=>w[0]||'').join('').toUpperCase().substr(0,2);
+const pin4 = () => String(Math.floor(1000+Math.random()*9000));
 
-// ── helpers ──────────────────────────────────────────────────
-function uid() { return Math.random().toString(36).substr(2,9).toUpperCase(); }
-function initials(n) { return n.split(' ').map(w=>w[0]||'').join('').toUpperCase().substr(0,2); }
+const DAYS  = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const MONS  = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const HRS   = Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+const MINS  = ['00','15','30','45'];
 
-const DAYS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const HOURS = Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
-const MINS = ['00','15','30','45'];
+const fmt = s => { const d=new Date(s.dt); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONS[d.getMonth()]} à ${String(d.getHours()).padStart(2,'0')}h${String(d.getMinutes()).padStart(2,'0')}`; };
+const dim  = (y,m) => new Date(y,m+1,0).getDate();
 
-function fmtSlot(s) {
-  const d = new Date(s.dt);
-  return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} à ${String(d.getHours()).padStart(2,'0')}h${String(d.getMinutes()).padStart(2,'0')}`;
-}
+const loadM = async id => { const s=await getDoc(doc(db,'meetings',id)); return s.exists()?s.data():null; };
+const saveM = async d  => setDoc(doc(db,'meetings',d.id),d);
 
-function daysInMonth(y,m) { return new Date(y, m+1, 0).getDate(); }
+let view='home', mid=null, slots=[], colls=[], activeTab='slots';
+let selColl=null, picks={}, unsub=null;
 
-// ── state ─────────────────────────────────────────────────────
-let view = 'setup', mid = null;
-let slots = [], colls = [], activeTab = 'slots';
-let selColl = null, picks = {};
-let unsubscribe = null;
+const el = id => document.getElementById(id);
+const app = () => el('app');
 
-// ── Firebase ──────────────────────────────────────────────────
-async function loadMeeting(id) {
-  if (!CONFIGURED) return null;
-  const snap = await getDoc(doc(db_, 'meetings', id));
-  return snap.exists() ? snap.data() : null;
-}
-
-async function saveMeeting(data) {
-  if (!CONFIGURED) return;
-  await setDoc(doc(db_, 'meetings', data.id), data);
-}
-
-function subscribeResults(id, cb) {
-  if (!CONFIGURED) return;
-  if (unsubscribe) unsubscribe();
-  unsubscribe = onSnapshot(doc(db_, 'meetings', id), snap => {
-    if (snap.exists()) cb(snap.data());
-  });
-}
-
-// ── render ────────────────────────────────────────────────────
-const app = document.getElementById('app');
-
+/* ── RENDER ── */
 function render() {
-  if (!CONFIGURED && view !== 'setup') {
-    renderConfig(); return;
-  }
-  if (view === 'setup')   renderSetup();
-  else if (view === 'share')   renderShare();
-  else if (view === 'join')    renderJoin();
-  else if (view === 'results') renderResults();
+  ({home:renderHome,setup:renderSetup,share:renderShare,org:renderOrg,join:renderJoin,results:renderResults}[view]||renderHome)();
 }
 
-// ── CONFIG PAGE ───────────────────────────────────────────────
-function renderConfig() {
-  app.innerHTML = `
+/* ── HOME ── */
+function renderHome() {
+  app().innerHTML = `
     <div class="card">
-      <h2>Configuration Firebase requise</h2>
-      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">
-        Ouvrez le fichier <code>meeting-planner.html</code> dans un éditeur de texte et remplacez la section <code>FIREBASE_CONFIG</code> avec vos valeurs. Voici comment les obtenir :
-      </p>
-      <div class="step"><div class="step-num">1</div><div class="step-body">Allez sur <strong>console.firebase.google.com</strong> → créez un projet (nom au choix)</div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body">Dans le projet → <strong>Firestore Database</strong> → Créer une base de données → Mode production</div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body">Onglet <strong>Règles</strong> de Firestore → collez ces règles et publiez :<br><code>allow read, write: if true;</code></div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body">Paramètres du projet (⚙️) → <strong>Vos applications</strong> → Ajouter une app Web → copiez le bloc <code>firebaseConfig</code></div></div>
-      <div class="step"><div class="step-num">5</div><div class="step-body">Collez les valeurs dans le fichier HTML dans la section <code>FIREBASE_CONFIG</code>, sauvegardez et rechargez</div></div>
+      <h2>Créer une réunion</h2>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Paramétrez vos créneaux et collaborateurs.</p>
+      <button class="btn btnp btn-block" id="btn-new">+ Nouvelle réunion</button>
     </div>
+    <div class="div">ou rejoindre</div>
+    <div class="card">
+      <h2>Accéder à une réunion</h2>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Entrez le code communiqué par l'organisateur.</p>
+      <div style="display:flex;gap:8px">
+        <input id="mid-inp" type="text" placeholder="Code réunion (ex: AB1C2D3EF)" style="font-family:monospace;letter-spacing:2px;text-transform:uppercase" value="${mid||''}">
+        <button class="btn btnp" id="btn-join-code">Accéder</button>
+      </div>
+      <div id="mid-err" class="err"></div>
+    </div>
+    ${mid ? `<div class="card">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Réunion active : <strong style="font-family:monospace">${mid}</strong></p>
+      <button class="btn btng btn-block" id="btn-go-results" style="margin-bottom:8px">Voir les résultats en direct</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-block" id="btn-go-vote">Voter (collaborateur)</button>
+        <button class="btn btn-block" id="btn-go-org">Accès organisateur (PIN)</button>
+      </div>
+    </div>` : ''}
   `;
+  el('btn-new').onclick = () => { view='setup'; render(); };
+  el('btn-join-code').onclick = joinByCode;
+  el('mid-inp').addEventListener('keydown', e => { if(e.key==='Enter') joinByCode(); });
+  if(mid) {
+    el('btn-go-results').onclick = () => { view='results'; render(); };
+    el('btn-go-vote').onclick    = () => { view='join'; selColl=null; picks={}; render(); };
+    el('btn-go-org').onclick     = () => { view='org'; render(); };
+  }
 }
 
-// ── SETUP ─────────────────────────────────────────────────────
+async function joinByCode() {
+  const v = el('mid-inp')?.value.trim().toUpperCase();
+  if(!v) return;
+  app().innerHTML = '<div class="loading"><div class="spin"></div> Recherche…</div>';
+  const m = await loadM(v);
+  if(!m) { mid=null; renderHome(); el('mid-err').textContent='Réunion introuvable. Vérifiez le code.'; el('mid-inp').value=v; return; }
+  mid=v; view='join'; selColl=null; picks={}; render();
+}
+
+/* ── SETUP ── */
 function renderSetup() {
-  app.innerHTML = `
+  app().innerHTML = `
     <div class="card">
       <h2>Paramétrer la réunion</h2>
       <div class="tabs">
-        <div class="tab ${activeTab==='slots'?'on':''}" onclick="switchTab('slots')">Créneaux</div>
-        <div class="tab ${activeTab==='colls'?'on':''}" onclick="switchTab('colls')">Collaborateurs</div>
+        <div class="tab ${activeTab==='slots'?'on':''}" id="tab-s">Créneaux</div>
+        <div class="tab ${activeTab==='colls'?'on':''}" id="tab-c">Collaborateurs</div>
       </div>
       <div id="tab-content"></div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <span style="font-size:13px;color:var(--text3)">${slots.length} créneau(x) · ${colls.length} collaborateur(s)</span>
-      <button class="btn btn-primary" onclick="createMeeting()">Générer le lien →</button>
+      <button class="btn btn-sm" id="btn-back-home">← Retour</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:13px;color:var(--text3)">${slots.length} créneau(x) · ${colls.length} collab.</span>
+        <button class="btn btnp" id="btn-create">Générer le lien →</button>
+      </div>
     </div>
   `;
+  el('tab-s').onclick = () => { activeTab='slots'; renderSetup(); };
+  el('tab-c').onclick = () => { activeTab='colls'; renderSetup(); };
+  el('btn-back-home').onclick = () => { view='home'; render(); };
+  el('btn-create').onclick = createMeeting;
   renderTab(activeTab);
 }
 
-window.switchTab = function(t) {
-  activeTab = t;
-  renderSetup();
-}
-
 function pickerHTML() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const years = [y, y+1];
-  return `
-    <div class="row" style="flex-wrap:wrap;gap:6px">
-      <select id="p-day" style="min-width:62px">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${i+1===now.getDate()?' selected':''}>${i+1}</option>`).join('')}</select>
-      <select id="p-mon" style="min-width:110px" onchange="refreshDays()">${MONTHS.map((m,i)=>`<option value="${i}"${i===now.getMonth()?' selected':''}>${m}</option>`).join('')}</select>
-      <select id="p-yr" style="min-width:80px" onchange="refreshDays()">${years.map(yr=>`<option value="${yr}"${yr===y?' selected':''}>${yr}</option>`).join('')}</select>
-      <span class="sep">à</span>
-      <select id="p-hr" style="min-width:66px">${HOURS.map(h=>`<option value="${h}"${h==='09'?' selected':''}>${h}h</option>`).join('')}</select>
-      <select id="p-mn" style="min-width:62px">${MINS.map(m=>`<option value="${m}">${m}</option>`).join('')}</select>
-      <button class="btn btn-sm btn-primary" onclick="addSlot()">+ Ajouter</button>
-    </div>
-  `;
-}
-
-window.refreshDays = function() {
-  const mon = +document.getElementById('p-mon')?.value;
-  const yr  = +document.getElementById('p-yr')?.value;
-  const dayEl = document.getElementById('p-day');
-  if (!dayEl) return;
-  const cur = +dayEl.value;
-  const n = daysInMonth(yr, mon);
-  dayEl.innerHTML = Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===Math.min(cur,n)?' selected':''}>${i+1}</option>`).join('');
+  const now=new Date(), y=now.getFullYear();
+  return `<div class="row">
+    <select id="p-day" style="min-width:62px">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${i+1===now.getDate()?' selected':''}>${i+1}</option>`).join('')}</select>
+    <select id="p-mon" style="min-width:110px">${MONS.map((m,i)=>`<option value="${i}"${i===now.getMonth()?' selected':''}>${m}</option>`).join('')}</select>
+    <select id="p-yr" style="min-width:80px">${[y,y+1].map(yr=>`<option value="${yr}"${yr===y?' selected':''}>${yr}</option>`).join('')}</select>
+    <span class="sep">à</span>
+    <select id="p-hr" style="min-width:66px">${HRS.map(h=>`<option value="${h}"${h==='09'?' selected':''}>${h}h</option>`).join('')}</select>
+    <select id="p-mn" style="min-width:62px">${MINS.map(m=>`<option value="${m}">${m}</option>`).join('')}</select>
+    <button class="btn btn-sm btnp" id="btn-add-slot">+ Ajouter</button>
+  </div>`;
 }
 
 function renderTab(t) {
-  const el = document.getElementById('tab-content');
-  if (!el) return;
-  if (t === 'slots') {
-    el.innerHTML = pickerHTML() + `
-      <div style="margin-top:12px">
-        ${slots.length === 0
-          ? '<p class="empty">Aucun créneau ajouté</p>'
-          : slots.map((s,i) => `
-            <div class="slot-row">
-              <span class="slot-label">${fmtSlot(s)}</span>
-              <div class="slot-actions">
-                <button class="btn-icon" title="Dupliquer" onclick="dupSlot(${i})">⧉</button>
-                <button class="btn-icon" title="-1h" onclick="shiftHour(${i},-1)">−1h</button>
-                <button class="btn-icon" title="+1h" onclick="shiftHour(${i},1)">+1h</button>
-                <button class="btn-icon danger" title="Supprimer" onclick="rmSlot(${i})">✕</button>
-              </div>
-            </div>`).join('')}
-      </div>`;
+  const cont = el('tab-content'); if(!cont) return;
+  if(t==='slots') {
+    cont.innerHTML = pickerHTML() + `<div style="margin-top:12px" id="slots-list">
+      ${slots.length===0 ? '<p class="empty">Aucun créneau ajouté</p>' : slots.map((s,i)=>`
+        <div class="slot-row">
+          <span class="slot-label">${fmt(s)}</span>
+          <div class="slot-actions">
+            <button class="bico" data-action="dup" data-i="${i}" title="Dupliquer">⧉</button>
+            <button class="bico" data-action="m1" data-i="${i}" title="-1h">−1h</button>
+            <button class="bico" data-action="p1" data-i="${i}" title="+1h">+1h</button>
+            <button class="bico del" data-action="rm" data-i="${i}" title="Supprimer">✕</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+    el('btn-add-slot').onclick = addSlot;
+    el('p-mon').onchange = el('p-yr').onchange = refreshDays;
+    cont.querySelectorAll('.bico[data-action]').forEach(b => {
+      b.onclick = () => {
+        const i=+b.dataset.i, a=b.dataset.action;
+        if(a==='rm') slots.splice(i,1);
+        else if(a==='dup') slots.splice(i+1,0,{...slots[i],id:uid()});
+        else if(a==='m1') { const d=new Date(slots[i].dt); d.setHours(d.getHours()-1); slots[i].dt=d.toISOString(); }
+        else if(a==='p1') { const d=new Date(slots[i].dt); d.setHours(d.getHours()+1); slots[i].dt=d.toISOString(); }
+        renderTab('slots');
+      };
+    });
   } else {
-    el.innerHTML = `
-      <div class="row">
-        <input type="text" id="coll-inp" placeholder="Prénom Nom">
-        <button class="btn btn-sm btn-primary" onclick="addColl()">+ Ajouter</button>
+    cont.innerHTML = `
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input type="text" id="coll-inp" placeholder="Prénom Nom" style="flex:1">
+        <button class="btn btn-sm btnp" id="btn-add-coll">+ Ajouter</button>
       </div>
-      ${colls.length === 0
-        ? '<p class="empty">Aucun collaborateur ajouté</p>'
-        : '<div class="tags">'+colls.map((c,i)=>`<span class="tag">${c.name}<button onclick="rmColl(${i})">×</button></span>`).join('')+'</div>'}
+      ${colls.length===0 ? '<p class="empty">Aucun collaborateur ajouté</p>' : `<div class="tags">${colls.map((c,i)=>`<span class="tag">${c.name}<button data-i="${i}" class="rm-coll">×</button></span>`).join('')}</div>`}
     `;
-    document.getElementById('coll-inp')?.addEventListener('keydown', e => { if(e.key==='Enter') addColl(); });
+    el('btn-add-coll').onclick = addColl;
+    el('coll-inp').onkeydown = e => { if(e.key==='Enter') addColl(); };
+    cont.querySelectorAll('.rm-coll').forEach(b => { b.onclick = () => { colls.splice(+b.dataset.i,1); renderTab('colls'); }; });
   }
 }
 
-window.addSlot = function() {
-  const day = document.getElementById('p-day')?.value;
-  const mon = document.getElementById('p-mon')?.value;
-  const yr  = document.getElementById('p-yr')?.value;
-  const hr  = document.getElementById('p-hr')?.value;
-  const mn  = document.getElementById('p-mn')?.value;
-  if (!day || mon==null || !yr) return;
-  const dt = new Date(+yr, +mon, +day, +hr, +mn);
-  slots.push({id:uid(), dt:dt.toISOString()});
+function refreshDays() {
+  const mon=+el('p-mon').value, yr=+el('p-yr').value, dayEl=el('p-day'); if(!dayEl)return;
+  const cur=+dayEl.value, n=dim(yr,mon);
+  dayEl.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===Math.min(cur,n)?' selected':''}>${i+1}</option>`).join('');
+}
+
+function addSlot() {
+  const day=el('p-day')?.value, mon=el('p-mon')?.value, yr=el('p-yr')?.value, hr=el('p-hr')?.value, mn=el('p-mn')?.value;
+  if(!day||mon==null||!yr) return;
+  slots.push({id:uid(), dt:new Date(+yr,+mon,+day,+hr||9,+mn||0).toISOString()});
   slots.sort((a,b)=>new Date(a.dt)-new Date(b.dt));
   renderTab('slots');
 }
-window.rmSlot    = i => { slots.splice(i,1); renderTab('slots'); }
-window.dupSlot   = i => { slots.splice(i+1,0,{...slots[i],id:uid()}); renderTab('slots'); }
-window.shiftHour = (i,d) => { const dt=new Date(slots[i].dt); dt.setHours(dt.getHours()+d); slots[i].dt=dt.toISOString(); renderTab('slots'); }
-window.addColl   = function() {
-  const v = document.getElementById('coll-inp')?.value.trim();
-  if (!v) return;
-  colls.push({id:uid(),name:v});
-  document.getElementById('coll-inp').value='';
+
+function addColl() {
+  const v=el('coll-inp')?.value.trim(); if(!v) return;
+  colls.push({id:uid(), name:v});
+  el('coll-inp').value='';
   renderTab('colls');
 }
-window.rmColl = i => { colls.splice(i,1); renderTab('colls'); }
 
-window.createMeeting = async function() {
-  if (!slots.length) { alert('Ajoutez au moins un créneau'); return; }
-  if (!colls.length) { alert('Ajoutez au moins un collaborateur'); return; }
-  const id = uid();
-  const data = {id, slots:[...slots], colls:[...colls], votes:{}, createdAt: Date.now()};
-  app.innerHTML = '<div class="loading"><div class="spinner"></div> Création…</div>';
-  await saveMeeting(data);
-  mid = id;
-  view = 'share';
-  render();
+async function createMeeting() {
+  if(!slots.length) { alert('Ajoutez au moins un créneau'); return; }
+  if(!colls.length) { alert('Ajoutez au moins un collaborateur'); return; }
+  const id=uid(), pin=pin4();
+  app().innerHTML='<div class="loading"><div class="spin"></div> Création…</div>';
+  await saveM({id, pin, slots:[...slots], colls:[...colls], votes:{}, createdAt:Date.now()});
+  mid=id; view='share'; render();
 }
 
-// ── SHARE ─────────────────────────────────────────────────────
-function renderShare() {
-  const m_promise = loadMeeting(mid);
-  m_promise.then(m => {
-    if (!m) { app.innerHTML='<p class="empty">Erreur.</p>'; return; }
-    const url = `${location.origin}${location.pathname}?m=${mid}`;
-    app.innerHTML = `
-      <div class="card">
-        <h2>Réunion créée ✓</h2>
-        <p style="font-size:13px;color:var(--text2);margin-bottom:14px">${m.slots.length} créneaux · ${m.colls.length} collaborateurs</p>
-        <h3>Lien à partager</h3>
-        <div class="link-box"><a href="${url}" target="_blank">${url}</a></div>
-        <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Chaque collaborateur clique sur ce lien, choisit son nom et coche ses disponibilités. Aucun compte nécessaire.</p>
-        <button class="btn btn-primary" style="width:100%" onclick="copyShareLink('${url}')">Copier le lien</button>
-        <div id="copy-ok" style="font-size:12px;color:var(--green);text-align:center;margin-top:6px;min-height:16px"></div>
-        <div style="margin-top:14px">
-          <h3>Collaborateurs invités</h3>
-          <div class="tags">${m.colls.map(c=>`<span class="tag">${c.name}</span>`).join('')}</div>
+/* ── SHARE ── */
+async function renderShare() {
+  app().innerHTML='<div class="loading"><div class="spin"></div> Chargement…</div>';
+  const m=await loadM(mid); if(!m){app().innerHTML='<p class="empty">Erreur.</p>';return;}
+  const url=`${location.origin}${location.pathname}?m=${mid}`;
+  app().innerHTML=`
+    <div class="card">
+      <h2>Réunion créée ✓</h2>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">${m.slots.length} créneaux · ${m.colls.length} collaborateurs</p>
+      <div class="pinbox">
+        <div class="pinlbl">Code réunion</div>
+        <div class="pinval">${m.id}</div>
+        <div class="pinlbl">Notez ce code pour retrouver la réunion</div>
+        <div style="margin-top:14px;padding-top:14px;border-top:.5px solid rgba(255,255,255,.2)">
+          <div class="pinlbl">Code organisateur (accès résultats)</div>
+          <div class="pinval">${m.pin}</div>
+          <div class="pinlbl">Gardez ce code secret</div>
         </div>
       </div>
-      <div class="row-btns">
-        <button class="btn" onclick="goJoin()">Voter moi-même</button>
-        <button class="btn btn-primary" onclick="goResults()">Résultats en direct →</button>
+      <h3>Lien collaborateurs</h3>
+      <div class="lbox">${url}</div>
+      <button class="btn btnp" style="width:100%" id="btn-copy">Copier le lien + codes</button>
+      <div id="copy-ok" style="font-size:12px;color:var(--green);text-align:center;margin-top:6px;min-height:16px"></div>
+    </div>
+    <div class="rowbtns">
+      <button class="btn" id="btn-vote-self">Voter moi-même</button>
+      <button class="btn btng" id="btn-go-res">Résultats →</button>
+    </div>
+  `;
+  el('btn-copy').onclick = () => {
+    navigator.clipboard.writeText(`Réunion\n\nLien : ${url}\nCode réunion : ${m.id}\n\nOrganisateur PIN : ${m.pin}`).catch(()=>{});
+    el('copy-ok').textContent='Copié !'; setTimeout(()=>el('copy-ok').textContent='',3000);
+  };
+  el('btn-vote-self').onclick = () => { view='join'; selColl=null; picks={}; render(); };
+  el('btn-go-res').onclick    = () => { view='results'; render(); };
+}
+
+/* ── ORG PIN ── */
+function renderOrg() {
+  app().innerHTML=`
+    <div class="card">
+      <h2>Accès organisateur</h2>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Entrez votre code PIN à 4 chiffres.</p>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="pin-inp" maxlength="4" placeholder="••••" inputmode="numeric" style="font-size:20px;text-align:center;letter-spacing:4px;font-family:monospace">
+        <button class="btn btnp" id="btn-pin-ok">Accéder</button>
+      </div>
+      <div id="pin-err" class="err"></div>
+    </div>
+    <button class="btn btn-sm" id="btn-back-org">← Retour</button>
+  `;
+  const doPin = async () => {
+    const v=el('pin-inp')?.value.trim(); if(!v||!mid) return;
+    app().innerHTML='<div class="loading"><div class="spin"></div> Vérification…</div>';
+    const m=await loadM(mid);
+    if(!m||m.pin!==v) { renderOrg(); el('pin-err').textContent='Code PIN incorrect.'; return; }
+    view='results'; render();
+  };
+  el('btn-pin-ok').onclick = doPin;
+  el('pin-inp').onkeydown  = e => { if(e.key==='Enter') doPin(); };
+  el('btn-back-org').onclick = () => { view='home'; render(); };
+}
+
+/* ── JOIN ── */
+async function renderJoin() {
+  app().innerHTML='<div class="loading"><div class="spin"></div> Chargement…</div>';
+  const m=await loadM(mid);
+  if(!m) { app().innerHTML='<p class="empty">Réunion introuvable.</p>'; return; }
+
+  if(!selColl) {
+    const voted=Object.keys(m.votes), pending=m.colls.filter(c=>!m.votes[c.id]);
+    app().innerHTML=`
+      <div class="card">
+        <h2>Indiquer mes disponibilités</h2>
+        <p class="notice">${m.slots.length} créneaux · ${voted.length}/${m.colls.length} ont répondu</p>
+        <h3>Votre nom</h3>
+        <div style="display:flex;gap:8px">
+          <select id="coll-sel" style="flex:1">
+            <option value="">— Choisissez —</option>
+            ${pending.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
+            ${m.colls.filter(c=>m.votes[c.id]).map(c=>`<option value="${c.id}">${c.name} (modifier)</option>`).join('')}
+          </select>
+          <button class="btn btnp" id="btn-select-coll">Continuer →</button>
+        </div>
+      </div>
+      <div class="rowbtns">
+        <button class="btn btn-sm" id="btn-back-join">← Accueil</button>
+        <button class="btn btn-sm" id="btn-org-join">Organisateur (PIN)</button>
       </div>
     `;
-  });
-}
+    el('btn-select-coll').onclick = async () => {
+      const v=el('coll-sel')?.value; if(!v) return;
+      selColl=v; picks={};
+      const fresh=await loadM(mid);
+      const ex=fresh?.votes?.[v]||{};
+      Object.keys(ex).forEach(sid=>{ if(ex[sid]) picks[sid]=true; });
+      renderJoin();
+    };
+    el('btn-back-join').onclick = () => { view='home'; render(); };
+    el('btn-org-join').onclick  = () => { view='org'; render(); };
 
-window.copyShareLink = function(url) {
-  navigator.clipboard.writeText(url).catch(()=>{});
-  const el = document.getElementById('copy-ok');
-  if(el){el.textContent='Lien copié !';setTimeout(()=>el.textContent='',3000);}
-}
+  } else {
+    const coll=m.colls.find(c=>c.id===selColl);
+    if(!coll) { selColl=null; renderJoin(); return; }
 
-// ── JOIN ──────────────────────────────────────────────────────
-function renderJoin() {
-  app.innerHTML = '<div class="loading"><div class="spinner"></div> Chargement…</div>';
-  loadMeeting(mid).then(m => {
-    if (!m) { app.innerHTML='<p class="empty">Réunion introuvable. Vérifiez le lien.</p>'; return; }
-
-    if (!selColl) {
-      const voted   = Object.keys(m.votes);
-      const pending = m.colls.filter(c=>!m.votes[c.id]);
-      app.innerHTML = `
-        <div class="card">
-          <h2>Indiquer mes disponibilités</h2>
-          <p class="notice">${m.slots.length} créneaux · ${voted.length}/${m.colls.length} ont répondu</p>
-          <h3>Votre nom</h3>
-          <div class="row">
-            <select id="coll-sel" style="flex:1">
-              <option value="">— Choisissez —</option>
-              ${pending.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
-              ${m.colls.filter(c=>m.votes[c.id]).map(c=>`<option value="${c.id}">${c.name} (modifier)</option>`).join('')}
-            </select>
-            <button class="btn btn-primary" onclick="doSelectColl()">Continuer →</button>
-          </div>
-        </div>
-      `;
-    } else {
-      const coll = m.colls.find(c=>c.id===selColl);
-      if (!coll) { selColl=null; renderJoin(); return; }
-      app.innerHTML = `
-        <div class="card">
-          <h2>Bonjour, ${coll.name}</h2>
-          <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Cochez les créneaux où vous êtes disponible.</p>
+    app().innerHTML=`
+      <div class="card">
+        <h2>Bonjour, ${coll.name}</h2>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Cochez les créneaux où vous êtes disponible.</p>
+        <div id="picks-list">
           ${m.slots.map(s=>`
-            <div class="slot-pick ${picks[s.id]?'on':''}" onclick="togglePick('${s.id}')">
-              <div class="sp-check">${picks[s.id]?'✓':''}</div>
-              <span class="sp-label">${fmtSlot(s)}</span>
+            <div class="pick${picks[s.id]?' on':''}" data-sid="${s.id}">
+              <div class="pcheck">${picks[s.id]?'✓':''}</div>
+              <span class="plabel">${fmt(s)}</span>
             </div>`).join('')}
         </div>
-        <div id="vote-alert"></div>
-        <div style="display:flex;gap:8px;justify-content:space-between">
-          <button class="btn btn-sm" onclick="selColl=null;picks={};renderJoin()">← Changer</button>
-          <button class="btn btn-primary" id="btn-submit" onclick="submitVote('${mid}',${JSON.stringify(m.colls)})">Confirmer mes disponibilités →</button>
-        </div>
-      `;
-    }
-  });
-}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+        <button class="btn btn-sm" id="btn-change">← Changer de nom</button>
+        <button class="btn btnp" id="btn-confirm">Confirmer mes disponibilités →</button>
+      </div>
+    `;
 
-window.doSelectColl = function() {
-  const v = document.getElementById('coll-sel')?.value;
-  if (!v) return;
-  selColl = v;
-  picks = {};
-  loadMeeting(mid).then(m=>{
-    const ex = m?.votes?.[v] || {};
-    Object.keys(ex).forEach(sid=>{ if(ex[sid]) picks[sid]=true; });
-    renderJoin();
-  });
-}
+    document.querySelectorAll('.pick[data-sid]').forEach(row => {
+      row.onclick = () => {
+        const sid=row.dataset.sid;
+        picks[sid]=!picks[sid];
+        row.classList.toggle('on', picks[sid]);
+        row.querySelector('.pcheck').textContent = picks[sid]?'✓':'';
+      };
+    });
 
-window.togglePick = function(sid) {
-  picks[sid] = !picks[sid];
-  const el = document.querySelector(`[onclick="togglePick('${sid}')"]`);
-  if (el) {
-    el.className = 'slot-pick'+(picks[sid]?' on':'');
-    el.querySelector('.sp-check').textContent = picks[sid]?'✓':'';
-    el.querySelector('.sp-label').style.fontWeight = picks[sid]?'500':'400';
+    el('btn-change').onclick = () => { selColl=null; picks={}; renderJoin(); };
+
+    el('btn-confirm').onclick = async () => {
+      el('btn-confirm').disabled=true;
+      el('btn-confirm').textContent='Envoi…';
+      const fresh=await loadM(mid);
+      if(fresh) { fresh.votes[selColl]={...picks}; await saveM(fresh); }
+      selColl=null; picks={}; view='results'; render();
+    };
   }
 }
 
-window.submitVote = async function(meetingId) {
-  const btn = document.getElementById('btn-submit');
-  if (btn) { btn.disabled=true; btn.textContent='Envoi…'; }
-  const m = await loadMeeting(meetingId);
-  if (!m) return;
-  m.votes[selColl] = {...picks};
-  await saveMeeting(m);
-  selColl=null; picks={};
-  view='results';
-  render();
-}
-
-// ── RESULTS ───────────────────────────────────────────────────
-function renderResults() {
-  app.innerHTML = '<div class="loading"><div class="spinner"></div> Chargement…</div>';
-  loadMeeting(mid).then(m => {
-    if (!m) { app.innerHTML='<p class="empty">Introuvable.</p>'; return; }
-    drawResults(m);
-    subscribeResults(mid, drawResults);
-  });
+/* ── RESULTS ── */
+async function renderResults() {
+  app().innerHTML='<div class="loading"><div class="spin"></div> Chargement…</div>';
+  const m=await loadM(mid);
+  if(!m) { app().innerHTML='<p class="empty">Introuvable.</p>'; return; }
+  drawResults(m);
+  if(unsub) unsub();
+  unsub=onSnapshot(doc(db,'meetings',mid), s=>{ if(s.exists()) drawResults(s.data()); });
 }
 
 function drawResults(m) {
-  const votes    = m.votes || {};
-  const voterIds = Object.keys(votes);
-  const scored   = m.slots.map(s => {
-    const yes = voterIds.filter(vid => votes[vid]?.[s.id]);
-    return {s, yes, count: yes.length};
-  }).sort((a,b)=>b.count-a.count);
-  const maxC   = Math.max(...scored.map(x=>x.count), 1);
-  const bestC  = scored[0]?.count || 0;
-  const notVoted = m.colls.filter(c=>!votes[c.id]);
-
-  app.innerHTML = `
+  const votes=m.votes||{}, vids=Object.keys(votes);
+  const scored=m.slots.map(s=>{ const yes=vids.filter(v=>votes[v]?.[s.id]); return {s,yes,count:yes.length}; }).sort((a,b)=>b.count-a.count);
+  const maxC=Math.max(...scored.map(x=>x.count),1), bestC=scored[0]?.count||0;
+  const nv=m.colls.filter(c=>!votes[c.id]);
+  app().innerHTML=`
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <h2 style="margin:0"><span id="live-dot"></span>Résultats</h2>
-        <span style="font-size:13px;color:var(--text2)">${voterIds.length}/${m.colls.length} ont répondu</span>
+        <h2 style="margin:0"><span id="ldot"></span>Résultats en direct</h2>
+        <span style="font-size:13px;color:var(--text2)">${vids.length}/${m.colls.length} ont répondu</span>
       </div>
-      ${notVoted.length ? `<p class="notice">En attente : ${notVoted.map(c=>c.name).join(', ')}</p>` : '<p class="notice alert-success" style="background:var(--green-bg);color:var(--green-dark);border-color:var(--green-border)">Tout le monde a répondu ✓</p>'}
-      ${scored.map(({s,yes,count}) => {
-        const isBest = count===bestC && bestC>0;
-        const pct = Math.round((count/maxC)*100);
-        const avsHTML = yes.map(vid=>{
-          const c=m.colls.find(x=>x.id===vid);
-          return c?`<div class="av" title="${c.name}">${initials(c.name)}</div>`:'';
-        }).join('');
-        return `
-          <div class="res-card ${isBest?'best':''}">
-            <div class="res-title">
-              ${fmtSlot(s)}
-              ${isBest&&count>0?'<span class="best-badge">Meilleur créneau</span>':''}
-            </div>
-            <div class="bar-row">
-              <div class="bar-track"><div class="bar-fill ${isBest?'top':''}" style="width:${pct}%"></div></div>
-              <span class="cnt">${count}/${m.colls.length}</span>
-            </div>
-            ${yes.length ? `<div class="avatars">${avsHTML}</div>` : '<span style="font-size:12px;color:var(--text3)">Aucune disponibilité</span>'}
-          </div>`;
+      ${nv.length ? `<p class="notice">En attente : ${nv.map(c=>c.name).join(', ')}</p>` : `<p class="notice noticeg">Tout le monde a répondu ✓</p>`}
+      ${scored.map(({s,yes,count})=>{
+        const isBest=count===bestC&&bestC>0, pct=Math.round((count/maxC)*100);
+        return `<div class="rc${isBest?' best':''}">
+          <div class="rtitle">${fmt(s)}${isBest&&count>0?'<span class="bbadge">Meilleur créneau</span>':''}</div>
+          <div class="bar-row"><div class="bar-track"><div class="bar-fill${isBest?' top':''}" style="width:${pct}%"></div></div><span class="cnt">${count}/${m.colls.length}</span></div>
+          ${yes.length ? `<div class="avs">${yes.map(vid=>{const c=m.colls.find(x=>x.id===vid);return c?`<div class="av" title="${c.name}">${ini(c.name)}</div>`:''}).join('')}</div>` : '<span style="font-size:12px;color:var(--text3)">Aucune disponibilité</span>'}
+        </div>`;
       }).join('')}
     </div>
-    <div class="row-btns">
-      <button class="btn" onclick="goJoin()">Voter</button>
-      <button class="btn" onclick="newMeeting()">Nouvelle réunion</button>
+    <div class="rowbtns">
+      <button class="btn" id="btn-res-vote">Voter</button>
+      <button class="btn" id="btn-res-share">Revoir les codes</button>
+      <button class="btn" id="btn-res-new">Nouvelle réunion</button>
     </div>
   `;
+  el('btn-res-vote').onclick  = () => { view='join'; selColl=null; picks={}; render(); };
+  el('btn-res-share').onclick = () => { view='share'; render(); };
+  el('btn-res-new').onclick   = () => { if(unsub)unsub(); view='setup'; mid=null; slots=[]; colls=[]; selColl=null; picks={}; activeTab='slots'; render(); };
 }
 
-// ── nav ───────────────────────────────────────────────────────
-window.goJoin    = () => { view='join';  selColl=null; picks={}; render(); }
-window.goResults = () => { view='results'; render(); }
-window.renderJoin = renderJoin;
-window.newMeeting = () => {
-  if(unsubscribe) unsubscribe();
-  view='setup'; mid=null; slots=[]; colls=[];
-  selColl=null; picks={}; activeTab='slots';
-  render();
-}
-
-// ── init ──────────────────────────────────────────────────────
-const params = new URLSearchParams(location.search);
-const pm = params.get('m');
-if (pm) { mid=pm; view='join'; }
-
+/* ── INIT ── */
+const pm=new URLSearchParams(location.search).get('m');
+if(pm){ mid=pm; view='join'; }
 render();
 </script>
 </body>
